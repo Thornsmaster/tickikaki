@@ -2,59 +2,47 @@
 
 Eine einfache Chat-Webseite mit Vercel AI Gateway und dem Vercel AI SDK.
 
-## Voraussetzungen
+## Auf Vercel verwenden
 
-- Node.js 22.18+
-- Vercel-Projekt
-- AI Gateway API Key
+1. Das Repository mit Vercel verbinden und deployen.
+2. Die Webseite öffnen.
+3. Links in der Seitenleiste den eigenen Vercel AI Gateway API-Key einfügen.
+4. Auf **Key speichern** klicken und direkt losschreiben.
 
-## Lokale Einrichtung
+Es ist keine lokale Installation und keine `.env.local`-Datei erforderlich, wenn du die bereits deployte Webseite verwendest. Vercel installiert die im `package.json` angegebenen Abhängigkeiten beim Build.
 
-1. Abhängigkeiten installieren:
+## API-Key-Speicherung
+
+- Der Key wird in `localStorage` des aktuellen Browsers gespeichert.
+- Er wird nicht in den Chatverlauf geschrieben und nicht in den Projektdateien hinterlegt.
+- Für eine Anfrage sendet der Browser den Key über HTTPS an `/api/chat`.
+- Die Serverfunktion verwendet ihn nur für diese Anfrage und schreibt ihn nicht in Dateien oder Logs.
+- Mit **Key entfernen** kannst du ihn aus diesem Browser löschen.
+
+**Sicherheit:** Das ist eine praktische Variante für die private Nutzung. Der Key liegt dabei im Browser des Nutzers und kann grundsätzlich von schädlichem JavaScript oder Browser-Erweiterungen ausgelesen werden. Verwende die Webseite damit nicht als öffentliches Angebot, bei dem andere Nutzer deinen persönlichen Key verwenden sollen. Für eine öffentliche Anwendung ist ein serverseitig gespeicherter Key mit eigener Authentifizierung die bessere Lösung.
+
+## Lokale Entwicklung (optional)
+
+Wenn du den Code lokal entwickeln möchtest:
 
 ```bash
 npm install
-```
-
-2. Im Projektstamm eine Datei `.env.local` anlegen:
-
-```env
-AI_GATEWAY_API_KEY=DEIN_KEY
-```
-
-Den echten Key niemals in GitHub oder in den Browser-Code schreiben.
-
-3. Lokal mit Vercel starten, damit die `api/chat.js`-Serverfunktion verfügbar ist:
-
-```bash
 npx vercel dev
 ```
 
-Dann die angezeigte lokale URL öffnen.
-
-## Vercel Deployment
-
-Das Repository in Vercel importieren und unter **Settings → Environment Variables** den Namen `AI_GATEWAY_API_KEY` mit deinem Key hinterlegen.
-
-Danach neu deployen.
+Danach die von Vercel angezeigte lokale URL öffnen und den Key in der Seitenleiste eingeben.
 
 ## Funktionsweise
 
-Browser → POST /api/chat → Vercel Server Function → Vercel AI SDK → Vercel AI Gateway → google/gemini-2.5-flash-lite
+Browser → POST `/api/chat` → Vercel Function → Vercel AI SDK → Vercel AI Gateway → `google/gemini-2.5-flash-lite`
 
-Der API-Key wird nur serverseitig verwendet. Er wird nicht an den Browser zurückgegeben.
+Die Chat-Historie liegt derzeit nur im Arbeitsspeicher der geöffneten Seite. Sie wird nicht in einer Datenbank gespeichert.
 
-Die Chat-Historie liegt aktuell nur im Browser-Speicher der laufenden Seite und wird nicht in einer Datenbank gespeichert.
+## API-Format
 
-## Späteres Einbauen in ein Programm
-
-Die zentrale Schnittstelle ist:
-
-```
-POST /api/chat
-Content-Type: application/json
-
+```json
 {
+  "apiKey": "DEIN_KEY",
   "messages": [
     { "role": "user", "content": "Hallo!" }
   ]
@@ -68,5 +56,3 @@ Antwort:
   "text": "Hallo! Wie kann ich dir helfen?"
 }
 ```
-
-Damit kann später auch dein eigenes Programm dieselbe API verwenden.
