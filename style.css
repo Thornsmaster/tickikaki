@@ -12,17 +12,200 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at 50% -10%, rgba(76, 100, 150, .25), transparent 35rem),
+    radial-gradient(circle at 50% -10%, rgba(76, 100, 150, .2), transparent 35rem),
     #0b0f17;
 }
 
 button,
-textarea {
+textarea,
+input {
   font: inherit;
 }
 
+.layout {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  width: 285px;
+  flex: 0 0 285px;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 20px 18px;
+  border-right: 1px solid #202938;
+  background: rgba(13, 18, 28, .82);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 48px;
+  color: #eef2f8;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #303c50;
+  border-radius: 11px;
+  color: #e3ebfa;
+  background: #171f2d;
+}
+
+.section-label {
+  color: #75839a;
+  font-size: .66rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+
+.key-section h2 {
+  margin: 10px 0 7px;
+  font-size: 1.12rem;
+  letter-spacing: -.02em;
+}
+
+.side-description {
+  margin: 0 0 23px;
+  color: #8995a9;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.key-section label {
+  display: block;
+  margin-bottom: 8px;
+  color: #cbd4e2;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.key-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px 0 11px;
+  border: 1px solid #303b4e;
+  border-radius: 11px;
+  background: #131a25;
+}
+
+.key-input-wrap:focus-within {
+  border-color: #667d9f;
+  box-shadow: 0 0 0 3px rgba(86, 107, 141, .12);
+}
+
+#apiKeyInput {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #eef2f8;
+  background: transparent;
+  font-size: .8rem;
+}
+
+#apiKeyInput::placeholder {
+  color: #68758a;
+}
+
+.visibility-btn {
+  padding: 5px 0 5px 5px;
+  border: 0;
+  color: #9eacc1;
+  background: transparent;
+  font-size: .7rem;
+  cursor: pointer;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  min-height: 39px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-size: .8rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.primary-btn {
+  border: 0;
+  color: #0b0f17;
+  background: #e7edf7;
+}
+
+.primary-btn:hover {
+  background: #fff;
+}
+
+.secondary-btn {
+  margin-top: 7px;
+  border: 1px solid #303b4e;
+  color: #b6c0d0;
+  background: #151c28;
+}
+
+.secondary-btn:hover {
+  background: #202a3a;
+}
+
+.key-status {
+  min-height: 18px;
+  margin: 12px 0 0;
+  color: #a7b3c6;
+  font-size: .73rem;
+}
+
+.key-status.saved {
+  color: #8fd7aa;
+}
+
+.key-status.error {
+  color: #ffaaa3;
+}
+
+.privacy-note {
+  margin-top: 23px;
+  padding: 12px;
+  border: 1px solid #263246;
+  border-radius: 11px;
+  background: #111925;
+}
+
+.privacy-note strong {
+  color: #cbd5e4;
+  font-size: .74rem;
+}
+
+.privacy-note p {
+  margin: 7px 0 0;
+  color: #8794a9;
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 30px;
+  color: #59667b;
+  font-size: .7rem;
+}
+
 .app {
-  width: min(920px, 100%);
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
   margin: 0 auto;
   display: flex;
@@ -217,17 +400,42 @@ textarea::placeholder {
   text-align: center;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 15px 16px;
+    border-right: 0;
+    border-bottom: 1px solid #202938;
+  }
+
+  .brand {
+    margin: 0 0 14px;
+  }
+
+  .side-description {
+    margin-bottom: 12px;
+  }
+
+  .privacy-note {
+    margin-top: 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
   .app {
+    min-height: 70vh;
     padding: 0 14px;
   }
 
   .topbar {
-    min-height: 68px;
-  }
-
-  .model {
-    display: none;
+    min-height: 65px;
   }
 
   .chat {
@@ -236,5 +444,11 @@ textarea::placeholder {
 
   .bubble {
     max-width: 94%;
+  }
+}
+
+@media (max-width: 420px) {
+  .model {
+    display: none;
   }
 }
