@@ -3,85 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>Vercel API-Key Tester</title>
+  <meta name="theme-color" content="#111827">
+  <title>Web KI Chat</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <header class="hero">
-      <span class="eyebrow">API CONNECTION CHECK</span>
-      <h1>Vercel API-Key Tester</h1>
-      <p>Token eingeben, auf „Verbindung testen“ klicken – der Tester prüft automatisch dein Vercel-Konto.</p>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">AI GATEWAY</span>
+        <h1>Web KI</h1>
+      </div>
+      <span class="model">Gemini 2.5 Flash Lite</span>
     </header>
 
-    <section class="card">
-      <form id="testForm">
-        <label for="apiKey">Dein Vercel API-Token</label>
-        <div class="token-row">
-          <input
-            id="apiKey"
-            name="apiKey"
-            type="password"
-            placeholder="Vercel-Token hier einfügen"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            required
-          >
-          <button id="toggleTokenBtn" class="button secondary toggle" type="button" aria-label="Token anzeigen">Anzeigen</button>
-        </div>
-        <p class="hint">Der Token wird nicht gespeichert. Er wird nur beim Test über das Backend an die Vercel-API gesendet.</p>
-
-        <div class="actions">
-          <button id="testBtn" class="button primary" type="submit">Verbindung testen</button>
-          <button id="clearBtn" class="button secondary" type="button">Leeren</button>
-        </div>
-      </form>
-
-      <div class="security-note">
-        <strong>Hinweis:</strong> Verwende möglichst einen Token mit den geringsten nötigen Berechtigungen.
-        Teile ihn nicht und füge ihn niemals in den GitHub-Code ein.
+    <section id="chat" class="chat" aria-live="polite">
+      <div id="welcome" class="welcome">
+        <div class="welcome-icon">✦</div>
+        <h2>Wie kann ich dir helfen?</h2>
+        <p>Schreib eine Nachricht und probiere die KI aus.</p>
       </div>
     </section>
 
-    <section id="resultCard" class="card result-card hidden" aria-live="polite">
-      <div class="result-heading">
-        <div>
-          <span class="eyebrow">ERGEBNIS</span>
-          <h2 id="resultTitle">Verbindungsstatus</h2>
-          <p id="resultSummary" class="muted"></p>
-        </div>
-        <span id="statusBadge" class="status">–</span>
-      </div>
+    <form id="chatForm" class="composer">
+      <textarea
+        id="messageInput"
+        rows="1"
+        maxlength="12000"
+        placeholder="Nachricht schreiben …"
+        autocomplete="off"
+        spellcheck="true"
+        required
+      ></textarea>
+      <button id="sendBtn" type="submit" aria-label="Nachricht senden">➤</button>
+    </form>
 
-      <div class="stats">
-        <div class="stat">
-          <span>HTTP-Status</span>
-          <strong id="httpStatus">–</strong>
-        </div>
-        <div class="stat">
-          <span>Antwortzeit</span>
-          <strong id="duration">–</strong>
-        </div>
-      </div>
-
-      <div id="accountPanel" class="account hidden">
-        <span class="account-label">VERBUNDENES VERCEL-KONTO</span>
-        <strong id="accountName"></strong>
-        <span id="accountDetails" class="muted"></span>
-      </div>
-
-      <details class="response-details">
-        <summary>Technische Antwort anzeigen</summary>
-        <pre id="responseOutput"></pre>
-      </details>
-    </section>
-
-    <footer>
-      <p>Der Tester fragt den Vercel-Endpunkt <code>GET /v2/user</code> ab.</p>
-      <p>Für die API-Funktion muss dieses Repository über Vercel bereitgestellt sein. GitHub Pages unterstützt die Serverfunktion nicht.</p>
-    </footer>
+    <p class="hint">Enter = senden · Shift + Enter = neue Zeile</p>
   </main>
 
   <script src="script.js"></script>
