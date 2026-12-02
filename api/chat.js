@@ -44,6 +44,8 @@ export default {
         model: MODEL,
         system:
           "Du bist eine hilfreiche, präzise Web-KI. Antworte auf Deutsch, wenn der Nutzer Deutsch schreibt. Behalte den Gesprächskontext bei und antworte direkt.",
+        reasoning: "minimal",
+        maxOutputTokens: 2048,
         messages
       });
 
