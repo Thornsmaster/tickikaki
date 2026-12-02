@@ -35,38 +35,66 @@ async function sendMessage(event) {
   input.style.height = "auto";
   setLoading(true);
 
-  const assistantBubble = addMessage("assistant", "Denke nach …", true);
+  const assistantBubble = addMessage("assistant", "Verbinde mit der KI …");
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 90000);
 
   try {
+    assistantBubble.textContent = "Denke nach …";
+
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json"
       },
-      body: JSON.stringify({ messages })
+      body: JSON.stringify({ messages }),
+      signal: controller.signal
     });
 
-    const data = await response.json();
+    const responseText = await response.text();
+    let data;
 
-    if (!response.ok) {
-      throw new Error(data.error || "Die Anfrage ist fehlgeschlagen.");
+    try {
+      data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      throw new Error(
+        `Der Server hat keine gültige JSON-Antwort gesendet (HTTP ${response.status}). Prüfe, ob die Vercel Function /api/chat bereitgestellt wurde.`
+      );
     }
 
-    assistantBubble.textContent = data.text || "Keine Antwort erhalten.";
-    messages.push({ role: "assistant", content: data.text || "" });
+    if (!response.ok) {
+      const detail = data.detail ? ` – ${data.detail}` : "";
+      throw new Error((data.error || `HTTP-Fehler ${response.status}`) + detail);
+    }
+
+    if (typeof data.text !== "string" || !data.text.trim()) {
+      throw new Error("Die API hat eine leere Antwort zurückgegeben.");
+    }
+
+    assistantBubble.textContent = data.text;
+    messages.push({ role: "assistant", content: data.text });
   } catch (error) {
     assistantBubble.classList.add("error");
-    assistantBubble.textContent =
-      "Fehler: " + (error.message || "Die KI konnte nicht erreicht werden.");
+
+    if (error.name === "AbortError") {
+      assistantBubble.textContent =
+        "Zeitüberschreitung: Nach 90 Sekunden kam keine Antwort. Prüfe den Vercel-Deployment- und Function-Log.";
+    } else {
+      assistantBubble.textContent =
+        "Fehler: " + (error.message || "Die KI konnte nicht erreicht werden.");
+    }
+
+    // Remove the failed user message from the conversation history.
     messages.pop();
   } finally {
+    clearTimeout(timeoutId);
     setLoading(false);
     input.focus();
   }
 }
 
-function addMessage(role, text, temporary = false) {
+function addMessage(role, text) {
   const wrapper = document.createElement("div");
   wrapper.className = "message " + role;
 
