@@ -59,8 +59,9 @@ export default {
         model: gateway(MODEL),
         system:
           "Du bist eine hilfreiche, präzise Web-KI. Antworte auf Deutsch, wenn der Nutzer Deutsch schreibt. Behalte den Gesprächskontext bei und antworte direkt.",
-        reasoning: "minimal",
         maxOutputTokens: 2048,
+        maxRetries: 0,
+        timeout: { totalMs: 85000 },
         messages
       });
 
