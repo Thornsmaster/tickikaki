@@ -8,38 +8,81 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div>
-        <span class="eyebrow">AI GATEWAY</span>
-        <h1>Web KI</h1>
-      </div>
-      <span class="model">Gemini 2.5 Flash Lite</span>
-    </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Web KI Startseite">
+        <span class="brand-icon">✦</span>
+        <span>Web KI</span>
+      </a>
 
-    <section id="chat" class="chat" aria-live="polite">
-      <div id="welcome" class="welcome">
-        <div class="welcome-icon">✦</div>
-        <h2>Wie kann ich dir helfen?</h2>
-        <p>Schreib eine Nachricht und probiere die KI aus.</p>
-      </div>
-    </section>
+      <section class="key-section">
+        <span class="section-label">EINRICHTUNG</span>
+        <h2>Dein API-Key</h2>
+        <p class="side-description">
+          Füge deinen Vercel AI Gateway Key einmal hier ein. Danach kannst du direkt chatten.
+        </p>
 
-    <form id="chatForm" class="composer">
-      <textarea
-        id="messageInput"
-        rows="1"
-        maxlength="12000"
-        placeholder="Nachricht schreiben …"
-        autocomplete="off"
-        spellcheck="true"
-        required
-      ></textarea>
-      <button id="sendBtn" type="submit" aria-label="Nachricht senden">➤</button>
-    </form>
+        <label for="apiKeyInput">AI Gateway API-Key</label>
+        <div class="key-input-wrap">
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="vck_…"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+          <button id="toggleKeyBtn" class="visibility-btn" type="button" aria-label="Key anzeigen">Anzeigen</button>
+        </div>
 
-    <p class="hint">Enter = senden · Shift + Enter = neue Zeile</p>
-  </main>
+        <button id="saveKeyBtn" class="primary-btn" type="button">Key speichern</button>
+        <button id="clearKeyBtn" class="secondary-btn" type="button">Key entfernen</button>
+        <p id="keyStatus" class="key-status" role="status" aria-live="polite">
+          Kein Key gespeichert
+        </p>
+
+        <div class="privacy-note">
+          <strong>Privat auf diesem Gerät</strong>
+          <p>Der Key wird in diesem Browser gespeichert, nicht als Chatnachricht versendet und nicht im Projektcode hinterlegt. Für jede KI-Anfrage wird er verschlüsselt über HTTPS an den Server übertragen.</p>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">Vercel AI Gateway</div>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">AI GATEWAY</span>
+          <h1>Chat</h1>
+        </div>
+        <span class="model">Gemini 2.5 Flash Lite</span>
+      </header>
+
+      <section id="chat" class="chat" aria-live="polite">
+        <div id="welcome" class="welcome">
+          <div class="welcome-icon">✦</div>
+          <h2>Wie kann ich dir helfen?</h2>
+          <p>Schreib eine Nachricht und probiere die KI aus.</p>
+        </div>
+      </section>
+
+      <form id="chatForm" class="composer">
+        <textarea
+          id="messageInput"
+          rows="1"
+          maxlength="12000"
+          placeholder="Nachricht schreiben …"
+          autocomplete="off"
+          spellcheck="true"
+          required
+        ></textarea>
+        <button id="sendBtn" type="submit" aria-label="Nachricht senden">➤</button>
+      </form>
+
+      <p class="hint">Enter = senden · Shift + Enter = neue Zeile</p>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>
